@@ -1,0 +1,8 @@
+package(default_visibility = ["//ros2:__subpackages__"])
+
+exports_files([
+    "idl.bzl",
+    "py.bzl",
+    "ros2_repo.bzl",
+    "rosidl_gen.py",
+])

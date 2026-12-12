@@ -1,0 +1,23 @@
+load("//ros2:defs.bzl", "ros2_cc_test", "ros2_interface_library")
+
+ros2_interface_library(
+    name = "custom_msgs_ext",
+    srcs = [
+        "msg/FleetStatus.msg",
+    ],
+    idl_deps = [
+        "//examples/custom_msgs",
+    ],
+    ros2_deps = [
+        "std_msgs",
+    ],
+)
+
+ros2_cc_test(
+    name = "custom_msgs_ext_test",
+    srcs = ["custom_msgs_ext_test.cpp"],
+    deps = [":custom_msgs_ext"],
+    ros2_deps = [
+        "rclcpp",
+    ],
+)

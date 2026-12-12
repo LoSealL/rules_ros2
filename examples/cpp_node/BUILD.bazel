@@ -1,0 +1,56 @@
+load("//ros2:defs.bzl", "ros2_cc_binary", "ros2_cc_library", "ros2_cc_test", "ros2_launch", "ros2_package")
+
+ros2_cc_library(
+    name = "talker_lib",
+    srcs = ["talker_lib.cpp"],
+    hdrs = ["talker_lib.hpp"],
+    copts = select({
+        "@platforms//os:windows": ["/W3"],
+        "//conditions:default": ["-Wall", "-Wextra"],
+    }),
+    ros2_deps = [
+        "geometry_msgs",
+        "rclcpp",
+        "std_msgs",
+    ],
+)
+
+ros2_cc_binary(
+    name = "talker_node",
+    srcs = ["talker_node.cpp"],
+    deps = select({
+        "//conditions:default": [":talker_lib"],
+    }),
+    ros2_deps = [
+        "nav_msgs",
+        "rclcpp",
+    ],
+)
+
+ros2_cc_test(
+    name = "talker_test",
+    srcs = ["talker_test.cpp"],
+    copts = select({
+        "@platforms//os:windows": ["/W3"],
+        "//conditions:default": ["-Wall"],
+    }),
+    deps = [":talker_lib"],
+    ros2_deps = [
+        "geometry_msgs",
+        "rclcpp",
+        "std_msgs",
+    ],
+)
+
+ros2_package(
+    name = "cpp_node_pkg",
+    launch_files = ["launch/talker.launch.py"],
+    libs = [":talker_lib"],
+    nodes = [":talker_node"],
+)
+
+ros2_launch(
+    name = "talker_launch",
+    launch_file = "launch/talker.launch.py",
+    packages = [":cpp_node_pkg"],
+)

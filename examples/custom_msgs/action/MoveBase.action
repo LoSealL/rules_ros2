@@ -1,0 +1,7 @@
+float64 target_x
+float64 target_y
+---
+bool reached
+float64 final_distance
+---
+float64 remaining_distance

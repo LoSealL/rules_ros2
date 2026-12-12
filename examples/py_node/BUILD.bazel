@@ -1,0 +1,24 @@
+load("//ros2:defs.bzl", "ros2_py_binary", "ros2_py_library", "ros2_py_test")
+
+ros2_py_library(
+    name = "py_helper_base",
+    srcs = ["py_helper_base.py"],
+)
+
+ros2_py_library(
+    name = "py_helper",
+    srcs = ["py_helper.py"],
+    deps = [":py_helper_base"],
+)
+
+ros2_py_binary(
+    name = "py_talker",
+    main = "py_talker.py",
+    deps = [":py_helper"],
+)
+
+ros2_py_test(
+    name = "py_talker_test",
+    main = "py_talker_test.py",
+    deps = [":py_helper"],
+)

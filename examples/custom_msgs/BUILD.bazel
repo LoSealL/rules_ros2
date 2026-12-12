@@ -1,0 +1,24 @@
+load("//ros2:defs.bzl", "ros2_cc_test", "ros2_interface_library")
+
+ros2_interface_library(
+    name = "custom_msgs",
+    srcs = [
+        "action/MoveBase.action",
+        "msg/RobotStatus.msg",
+        "srv/SetSpeed.srv",
+    ],
+    ros2_deps = [
+        "std_msgs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+ros2_cc_test(
+    name = "custom_msgs_test",
+    srcs = ["custom_msgs_test.cpp"],
+    deps = [":custom_msgs"],
+    ros2_deps = [
+        "rclcpp",
+        "rclcpp_action",
+    ],
+)

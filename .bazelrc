@@ -1,0 +1,33 @@
+# Cross-OS Bazel configuration for rules_ros2 (Bazel 8.0+)
+common --enable_bzlmod
+common --enable_platform_specific_config
+
+# Pass ROS 2 environment variables from the host (supports both ROS2_INSTALL_DIR and sourced setup.bash/zsh)
+common --repo_env=ROS2_INSTALL_DIR
+common --repo_env=AMENT_PREFIX_PATH
+common --repo_env=PYTHONPATH
+common --repo_env=LD_LIBRARY_PATH
+common --repo_env=DYLD_LIBRARY_PATH
+
+# Windows / MSVC configuration
+build:windows --enable_runfiles
+build:windows --cxxopt=/std:c++17
+build:windows --cxxopt=/Zc:__cplusplus
+build:windows --cxxopt=/utf-8
+build:windows --cxxopt=/EHsc
+build:windows --host_cxxopt=/std:c++17
+build:windows --host_cxxopt=/Zc:__cplusplus
+build:windows --host_cxxopt=/utf-8
+build:windows --host_cxxopt=/EHsc
+build:windows --features=compiler_param_file
+
+# Linux (GCC / Clang) configuration
+build:linux --cxxopt=-std=c++17
+build:linux --host_cxxopt=-std=c++17
+
+# macOS (Clang) configuration
+build:macos --cxxopt=-std=c++17
+build:macos --host_cxxopt=-std=c++17
+
+# Test output
+test --test_output=errors

@@ -1,0 +1,4 @@
+# rules_ros2 root package
+exports_files([
+    "MODULE.bazel",
+])
